@@ -199,7 +199,7 @@ After the existing `event()` method (after line 433), add these methods:
 - [ ] **Step 4: Build and run existing tests to confirm no regression**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run build
 npm test
 ```
@@ -226,9 +226,9 @@ test("createSession stores and retrieves session", () => {
   const dir = tempStateDir();
   const store = new HarnessStore(dir);
   try {
-    const session = store.createSession("sess-1", "/home/user/project", "deepseek-v4-flash");
+    const session = store.createSession("sess-1", "/workspace/project", "deepseek-v4-flash");
     assert.equal(session.id, "sess-1");
-    assert.equal(session.cwd, "/home/user/project");
+    assert.equal(session.cwd, "/workspace/project");
     assert.equal(session.model, "deepseek-v4-flash");
     assert.equal(session.message_count, 0);
     assert.equal(session.total_tokens, 0);
@@ -333,7 +333,7 @@ test("deleteSession cascade-deletes messages", () => {
 - [ ] **Step 6: Run tests to verify new store methods**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run build
 node --test dist/test/agent-store.test.js
 ```
@@ -500,7 +500,7 @@ issues:
 - [ ] **Step 2: Build and verify TypeScript compiles**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -906,7 +906,7 @@ export function createToolRegistry(): ToolRegistry {
 - [ ] **Step 2: Build and verify**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -1031,7 +1031,7 @@ test("tier 2 tools blocked without gate authorisation", async () => {
 - [ ] **Step 4: Run tests**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run build
 node --test dist/test/agent-tools.test.js
 ```
@@ -1165,7 +1165,7 @@ export function updateSessionCost(session: AgentSession, additionalCostUsd: numb
 - [ ] **Step 2: Build and verify**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -1297,7 +1297,7 @@ export function contextSummary(context: ContextPackage): string {
 - [ ] **Step 2: Build and verify**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -1517,7 +1517,7 @@ export function createStreamClient(timeoutMs?: number): DeepSeekStreamClient {
 - [ ] **Step 2: Build and verify**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -1803,7 +1803,7 @@ export function getApiKey(): string {
 - [ ] **Step 3: Build and verify**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -1989,7 +1989,7 @@ export async function dispatchCodeQualityReview(code: string, files: string[]): 
 - [ ] **Step 2: Build and verify**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -2216,7 +2216,7 @@ Commands:
 - [ ] **Step 2: Build and verify**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -2303,7 +2303,7 @@ Start here:
 - [ ] **Step 6: Build and run typecheck**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 ```
 
@@ -2489,7 +2489,7 @@ test("dispatchSubagent blocked without API key", async () => {
 - [ ] **Step 2: Run the new tests**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run build
 node --test dist/test/agent-chat.test.js
 ```
@@ -2590,7 +2590,7 @@ And add a chat workflow to the `workflows` array:
 - [ ] **Step 3: Build and verify**
 
 ```bash
-cd /Users/tyler/Code/control-plane/deepseek-harness-productise
+cd /workspace/project
 npm run typecheck
 npm test
 ```
