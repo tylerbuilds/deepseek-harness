@@ -42,10 +42,10 @@
     "pack:check": "npm run build && node scripts/check-package-contents.mjs"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.18.2",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "ink": "^7.1.1",
     "react": "^19.2.7",
-    "zod": "^3.25.76"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.0.15",
@@ -65,6 +65,7 @@
     "dist/src/agent/prompts.js",
     "dist/src/agent/session.js",
     "dist/src/agent/stream.js",
+    "dist/src/agent/theme.js",
     "dist/src/agent/tools.js",
     "dist/src/agent/tui-state.js",
     "dist/src/agent/tui.js",
