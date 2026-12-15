@@ -46,7 +46,7 @@ export const runItemSchema = z
     id: z.string().min(1).regex(/^[A-Za-z0-9_.:-]+$/),
     prompt: z.string().min(1).optional(),
     messages: z.array(messageSchema).min(1).optional(),
-    metadata: z.record(z.unknown()).optional()
+    metadata: z.record(z.string(), z.unknown()).optional()
   })
   .refine((item) => Boolean(item.prompt) || Boolean(item.messages), {
     message: "Each item must include either prompt or messages"

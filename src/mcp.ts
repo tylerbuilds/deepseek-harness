@@ -71,7 +71,7 @@ const corpusShardSchema = z
     source_id: z.string().min(1).max(200),
     input_path: z.string().min(1).optional(),
     inline_text: z.string().min(1).max(16 * 1024 * 1024).optional(),
-    bounds: z.record(corpusBoundSchema).optional()
+    bounds: z.record(z.string(), corpusBoundSchema).optional()
   })
   .passthrough()
   .refine((shard) => Boolean(shard.input_path) || Boolean(shard.inline_text), {
@@ -188,7 +188,7 @@ const capabilitiesOutputSchema = {
     interfaces: z.array(z.string())
   }),
   active_mcp_profile: z.enum(["core", "corpus", "full"]),
-  mcp_profiles: z.record(z.object({
+  mcp_profiles: z.record(z.string(), z.object({
     description: z.string(),
     tool_groups: z.array(z.string())
   })),
@@ -217,7 +217,7 @@ const capabilitiesOutputSchema = {
     mcp_configuration: z.string(),
     safe_smoke: z.string()
   }),
-  exit_codes: z.record(z.string())
+  exit_codes: z.record(z.string(), z.string())
 };
 const macroAuthorityOutputSchema = z.object({
   canonical_state_write: z.boolean(),
@@ -241,7 +241,7 @@ const runSummaryOutputSchema = z.object({
   updated_at: z.string(),
   error: z.string().nullable(),
   item_count: z.number(),
-  counts: z.record(z.number()),
+  counts: z.record(z.string(), z.number()),
   budget: z.union([z.object({}).passthrough(), z.null()])
 });
 const quickstartOutputSchema = {
@@ -842,7 +842,7 @@ server.registerTool(
     inputSchema: {
       job_id: z.string().min(1),
       artifact_dir: z.string().optional(),
-      review_receipt: z.record(z.unknown())
+      review_receipt: z.record(z.string(), z.unknown())
     },
     annotations: localWriteAnnotations
   },
