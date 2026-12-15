@@ -46,3 +46,17 @@ jobs:
       - run: rustup toolchain install stable --profile minimal
       - run: rustup default stable
       - run: cargo test --locked
+
+
+  # Keep the protected branch check stable across matrix runner changes.
+  node-gate:
+    name: Node
+    needs: node
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require every Node matrix job to pass
+        env:
+          RESULT: ${{ needs.node.result }}
+        run: test "$RESULT" = success
