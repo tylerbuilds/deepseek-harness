@@ -41,7 +41,7 @@ const corpusShardSchema = z
     source_id: z.string().min(1).max(200),
     input_path: z.string().min(1).optional(),
     inline_text: z.string().min(1).max(MAX_INLINE_TEXT_CHARS).optional(),
-    bounds: z.record(z.union([z.string(), z.number(), z.boolean(), z.null()])).optional()
+    bounds: z.record(z.string(), z.union([z.string(), z.number(), z.boolean(), z.null()])).optional()
   })
   .refine((shard) => Boolean(shard.input_path) || Boolean(shard.inline_text), {
     message: "Each corpus shard must include input_path or inline_text"
@@ -93,7 +93,7 @@ const corpusManifestSchema = z.object({
   max_batch_input_bytes: z.number().int().positive().max(64 * 1024 * 1024).default(16 * 1024 * 1024),
   sources: z.array(corpusSourceSchema).min(1),
   shards: z.array(corpusShardSchema).min(1).max(10000),
-  acceptance: z.record(z.unknown()).optional()
+  acceptance: z.record(z.string(), z.unknown()).optional()
 });
 
 type CorpusManifest = z.infer<typeof corpusManifestSchema>;

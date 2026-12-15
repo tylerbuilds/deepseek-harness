@@ -22,7 +22,7 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-14
+          - macos-latest
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -46,3 +46,17 @@ jobs:
       - run: rustup toolchain install stable --profile minimal
       - run: rustup default stable
       - run: cargo test --locked
+
+
+  # Keep the protected branch check stable across matrix runner changes.
+  node-gate:
+    name: Node
+    needs: node
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Require every Node matrix job to pass
+        env:
+          RESULT: ${{ needs.node.result }}
+        run: test "$RESULT" = success

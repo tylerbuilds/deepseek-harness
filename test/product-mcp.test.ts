@@ -43,7 +43,7 @@ const liveCapableTools = new Set([
 type JsonSchema = {
   readonly type?: string;
   readonly const?: unknown;
-  readonly additionalProperties?: boolean;
+  readonly additionalProperties?: boolean | JsonSchema;
   readonly properties?: Readonly<Record<string, JsonSchema>>;
 };
 
@@ -132,7 +132,7 @@ test("MCP profiles expose compact, specialised and backwards-compatible tool set
         assert.equal(schema.properties?.schema_version?.const, "deepseek-harness.corpus.v1");
         assert.equal(schema.properties?.sources?.type, "array");
         assert.equal(schema.properties?.shards?.type, "array");
-        assert.equal(schema.additionalProperties, true);
+        assert.deepEqual(schema.additionalProperties, {});
       } else {
         const runPlan = tools.tools.find((tool) => tool.name === "deepseek_harness_plan");
         assert.ok(runPlan);
@@ -140,7 +140,7 @@ test("MCP profiles expose compact, specialised and backwards-compatible tool set
         assert.equal(schema.properties?.schema_version?.const, "deepseek-harness.run.v1");
         assert.equal(schema.properties?.items?.type, "array");
         assert.equal(schema.properties?.egress_class?.type, "string");
-        assert.equal(schema.additionalProperties, true);
+        assert.deepEqual(schema.additionalProperties, {});
       }
 
       const capabilitiesResponse = await client.callTool({
