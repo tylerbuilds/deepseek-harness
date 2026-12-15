@@ -54,7 +54,7 @@ and safety layers.
 │ user › inspect the AGENTS.md and tell me what the    │
 │        project does                                  │
 │ zeus › Right then. Let's have a look at the charts.  │
-│   ⚙ read_file /Users/tyler/project/AGENTS.md        │
+│   ⚙ read_file /workspace/project/AGENTS.md        │
 │   ✓ Read 42 lines from AGENTS.md                    │
 │ zeus › This vessel is a DeepSeek-powered coding      │
 │        harness, Captain. The AGENTS.md lays out…     │
